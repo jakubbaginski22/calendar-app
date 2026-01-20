@@ -1,0 +1,53 @@
+// --- 1. Konfiguracja i Zmienne (MUSZĄ BYĆ NA GÓRZE) ---
+$primary: #ffc107; // Nasz "bursztynowy" kolor
+$body-bg: #f8f9fa;
+$font-family-base: "Arial", sans-serif;
+
+// --- 2. Import Bootstrapa ---
+// Dzięki temu mamy dostęp do funkcji takich jak tint-color() i zmiennych
+@import "bootstrap/scss/bootstrap";
+
+// --- 3. Style Ogólne ---
+body {
+    // padding-top możemy usunąć lub zmniejszyć, bo mamy teraz ładny layout
+    min-height: 100vh;
+}
+
+// --- 4. Style dla naszej Listy Wyników (Nowość) ---
+#results-container {
+    max-height: 60vh; // Maksymalna wysokość listy
+    overflow-y: auto; // Włącz przewijanie, jak lista jest długa
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background: white;
+
+    // Stylizacja suwaka (Scrollbar)
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+    &::-webkit-scrollbar-thumb {
+        // Tutaj używamy $primary - teraz Sass już go zna!
+        background-color: rgba($primary, 0.5); 
+        border-radius: 4px;
+    }
+}
+
+// --- 5. Wygląd pojedynczego wyniku ---
+.list-group-item {
+    transition: transform 0.2s, background-color 0.2s;
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    
+    &:hover {
+        // Funkcja tint-color pochodzi z Bootstrapa - import musi być wyżej!
+        background-color: tint-color($primary, 90%); 
+        transform: translateX(5px);
+        z-index: 1;
+        cursor: pointer;
+    }
+
+    .display-6 {
+        font-size: 2.5rem; 
+        line-height: 1;
+    }
+}

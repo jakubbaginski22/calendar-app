@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globalny Skaner Świąt</title>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-7">
+                
+                <div class="text-center mb-5">
+                    <h1 class="display-4 fw-bold text-primary">🌍 Globalny Skaner Świąt</h1>
+                    <p class="lead text-muted">Sprawdzamy ponad <span class="badge bg-secondary">100+</span> krajów jednym kliknięciem!</p>
+                </div>
+
+                <div class="card shadow-lg border-0 rounded-3 mb-4">
+                    <div class="card-body p-4 bg-white">
+                        <form id="search-form">
+                            <div class="mb-3">
+                                <label for="date" class="form-label fw-bold text-uppercase small text-muted">Wybierz datę imprezy</label>
+                                <input type="date" class="form-control form-control-lg fw-bold" id="date">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 btn-lg fw-bold shadow-sm">
+                                🛰️ Skanuj cały świat
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="loader" class="text-center my-5" style="display: none;">
+                    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+                    <p class="mt-3 fs-5 text-muted">Łączenie z satelitą... 📡</p>
+                </div>
+
+                <div id="results-container" class="mt-4">
+                    <div id="results-list" class="list-group list-group-flush"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
